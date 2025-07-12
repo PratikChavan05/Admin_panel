@@ -1,3 +1,6 @@
+import mongoose from "mongoose";
+
+
 const platformMessageSchema = new mongoose.Schema({
   message: { type: String, required: true },
   type: { type: String, enum: ['info', 'alert', 'update'], default: 'info' },
@@ -5,4 +8,4 @@ const platformMessageSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('PlatformMessage', platformMessageSchema);
+export default mongoose.model("PlatformMessage", platformMessageSchema);

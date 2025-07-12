@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-// import { defaultAdmin } from "../controllers/adminControllers.js";
+import { defaultAdmin } from "../controllers/adminControllers.js";
 
 const connectDb=async()=>{
     try{
@@ -8,7 +8,7 @@ const connectDb=async()=>{
         });
 
         console.log("connected")
-        // await defaultAdmin();
+        await defaultAdmin();
 
     }catch(error){
         console.log(error)

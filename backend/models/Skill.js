@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 const skillSchema = new mongoose.Schema({
   name: { type: String, required: true },
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
@@ -5,4 +7,4 @@ const skillSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Skill', skillSchema);
+export default mongoose.model("Skill", skillSchema);

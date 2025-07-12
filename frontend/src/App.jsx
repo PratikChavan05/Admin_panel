@@ -1,35 +1,62 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AdminProvider, useAdmin } from "./context/AdminContext"; // Adjust import path as needed
+import AdminPanel from "./pages/AdminPanel"; // Adjust import path as needed
+import AdminLogin from "./pages/AdminLogin"; // Adjust import path as needed
+import { Loader } from 'lucide-react';
 
-function App() {
-  const [count, setCount] = useState(0)
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAdmin();
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-blue-800 to-purple-900">
+        <div className="text-white text-center">
+          <Loader className="w-8 h-8 animate-spin mx-auto mb-4" />
+          <p>Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return isAuthenticated ? children : <Navigate to="/admin/login" replace />;
+};
+
+// Main App Routes Component (needs to be inside AdminProvider)
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <BrowserRouter>
+      <Routes>
+        {/* Admin Login Route */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        
+        {/* Protected Admin Panel Route */}
+        <Route 
+          path="/admin" 
+          element={
+            <ProtectedRoute>
+              <AdminPanel />
+            </ProtectedRoute>
+          } 
+        />
+        
+        {/* Redirect root to admin for now - you can change this */}
+        <Route path="/" element={<Navigate to="/admin" replace />} />
+        
+        {/* Catch all route - redirect to admin */}
+        <Route path="*" element={<Navigate to="/admin" replace />} />
+        
+        {/* Add other routes here as needed */}
+        {/* Example routes you might want to add:
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/dashboard" element={<UserDashboard />} />
+        */}
+      </Routes>
+    </BrowserRouter>
+  );
+};
 
-export default App
+
+
+export default App;

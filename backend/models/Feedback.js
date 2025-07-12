@@ -1,3 +1,6 @@
+import mongoose from "mongoose";
+
+
 const feedbackSchema = new mongoose.Schema({
   fromUser: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   toUser: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -7,4 +10,4 @@ const feedbackSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Feedback', feedbackSchema);
+export default mongoose.model("Feedback", feedbackSchema);
